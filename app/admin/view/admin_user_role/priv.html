@@ -1,0 +1,90 @@
+﻿{extend name="public/base" /}
+{block name="style"}
+<link rel="stylesheet" href="/static/lib/zTree/v3/css/zTreeStyle/zTreeStyle.css" type="text/css">
+{/block}
+
+{block name="body"}
+<div class="wap-container">
+	{include file="public/nav" /}
+	<article class="Hui-admin-content clearfix">
+		<div class="panel mt-20">
+			<div class="panel-body" style="padding-bottom: 40px;">
+				<form id="my-form" method="post" action="">
+					<input type="hidden" name="role_id" value="{$role_id}">
+				<div class="clearfix">
+					<span class="f-l">【{$role.role_name}】权限设置</span>
+					<span class="f-r"></span>
+				</div>
+
+				<div class="mt-20 clearfix" style="padding-bottom: 50px;margin-bottom: 50px;">
+					<table class="table table-hover table-bg table-sort">
+						<tbody>
+						{volist name="menus" id="menu"}
+						<tr class="text-c">
+							<td class="text-l">{$menu.name|raw}</td>
+						</tr>
+						{/volist}
+
+						</tbody>
+					</table>
+				</div>
+
+
+				<div style="position: fixed;bottom: 10px;left:0;width:100%;height:50px;background-color: #eee;text-align: center;display: flex;justify-content: center;align-items: center">
+					<button class="btn btn-primary radius" type="submit" style="width: 200px">保 存</button>
+					<a class="btn btn-default radius" style="width: 100px;margin-left: 20px" onclick="removeIframe();" href="javascript:;">取消</a>
+				</div>
+
+				</form>
+			</div>
+		</div>
+	</article>
+</div>
+{/block}
+
+{block name="footer"}
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/jquery.validate.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/validate-methods.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/messages_zh.js"></script>
+<script type="text/javascript">
+	$(function (){
+		$('.menu-item').on('click',function (){
+			let path = $(this).data('path'),pid = $(this).data('pid');
+			let checked = $(this).prop('checked');
+			console.log('path=',path)
+
+			let reg = pid ? new RegExp('.*'+path+'.*'): new RegExp('^'+path)
+
+			$('.menu-item').each(function (){
+				let _path = $(this).data('path')
+				if(_path != path){
+
+					if(reg.test(_path)){
+						$(this).prop('checked',checked);
+					}
+				}
+			})
+		})
+
+		$("#my-form").validate({
+			onkeyup:false,
+			focusCleanup:true,
+			success:"valid",
+			submitHandler:function(form){
+				layer.load(1);
+				$.post('',$(form).serialize(),function (res){
+					layer.closeAll('loading');
+					if(res.status == 'y'){
+						layer.msg(res.msg,{icon:1},function (){
+							removeIframe(true);
+						})
+					}else{
+						layer.msg(res.msg || '操作失败',{icon:2})
+					}
+				})
+			}
+		});
+
+	})
+</script>
+{/block}

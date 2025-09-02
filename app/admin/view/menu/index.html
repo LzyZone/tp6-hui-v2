@@ -1,0 +1,61 @@
+﻿{extend name="public/base" /}
+{block name="style"}
+<link rel="stylesheet" href="/static/lib/zTree/v3/css/zTreeStyle/zTreeStyle.css" type="text/css">
+{/block}
+
+{block name="body"}
+<div class="wap-container">
+	{include file="public/nav" /}
+	<article class="Hui-admin-content clearfix">
+		<div class="panel" style="display: none">
+			<div class="panel-body">
+				<form method="get" action="">
+					<input type="hidden" name="page" value="1">
+				<div class="text-c">
+					<input type="text" name="name" placeholder="菜单名称" style="width:250px" class="input-text" value="{$_GET.name|default=''}">
+					<button name="" id="" class="btn btn-success" type="submit"><i class="Hui-iconfont">&#xe665;</i> 搜索</button>
+				</div>
+				</form>
+			</div>
+		</div>
+		<div class="panel mt-20">
+			<div class="panel-body">
+				<div class="clearfix">
+						<span class="f-l">
+							<a class="btn btn-primary radius" onclick="layer_open('添加菜单','{$add_url}','700')" href="javascript:;"><i class="Hui-iconfont">&#xe600;</i> 添加菜单</a>
+						</span>
+					<span class="f-r">共有数据：<strong>54</strong> 条</span>
+				</div>
+
+				<div class="mt-20 clearfix">
+					<table class="table table-border table-bordered table-hover table-bg table-sort">
+						<thead>
+						<tr class="text-c">
+							<th width="25"><input type="checkbox" name="" value=""></th>
+							<th width="80">ID</th>
+							<th width="80">排序</th>
+							<th>栏目名称</th>
+							<th width="100">操作</th>
+						</tr>
+						</thead>
+						<tbody>
+						{volist name="menus" id="menu"}
+						<tr class="text-c">
+							<td><input type="checkbox" name="" value=""></td>
+							<td>{$menu.id}</td>
+							<td>{$menu.sort}</td>
+							<td class="text-l">{$menu.name|raw}</td>
+							<td class="f-14">
+								{$menu.action|raw}
+							</td>
+						</tr>
+						{/volist}
+
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</article>
+</div>
+{/block}

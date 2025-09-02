@@ -1,0 +1,136 @@
+{extend name="public/base" /}
+{block name="body"}
+	<div class="wap-container bg-fff">
+		<article class="Hui-admin-content clearfix">
+			<div class="panel">
+				<div class="panel-body p-0">
+					<form action="" method="post" class="form form-horizontal" id="my-form">
+						<input type="hidden" name="type" value="1">
+						<input type="hidden" name="id" value="{$option.id}">
+						<div class="row clearfix">
+							<label class="form-label col-xs-2 col-sm-2"><span class="c-red">*</span>字典名：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="name" value="{$option.name}" PLACEHOLDER="请输入字典名称">
+							</div>
+						</div>
+
+						<div class="panel mt-20">
+							<div class="panel-body">
+								<div class="clearfix">
+									<span class="f-l">
+										<a class="btn btn-primary" href="javascript:;" onclick="field_add()"><i class="Hui-iconfont">&#xe600;</i> 添加</a>
+										<a class="btn btn-warning" href="javascript:;" onclick="field_remove()"><i class="Hui-iconfont">&#xe6e2;</i> 删除</a>
+									</span>
+								</div>
+								<div class="mt-20 clearfix">
+									<table class="table table-border table-bordered table-bg table-hover" id="value-table">
+										<thead>
+										<tr class="text-c">
+											<th width="10"><input type="checkbox" value="1"></th>
+											<th width="50">值</th>
+											<th width="50">标题</th>
+										</tr>
+										</thead>
+										<tbody>
+										{volist name="option.value" id="item"}
+										<tr class="text-c">
+											<td>
+												<input type="checkbox" value="1" class="checkbox">
+											</td>
+											<td>
+												<input type="text" name="field_value[]" class="input-text" placeholder="字典值" value="{$item.value}">
+											</td>
+
+											<td>
+												<input type="text" name="field_name[]" class="input-text" placeholder="字典值标题" value="{$item.name}">
+											</td>
+										</tr>
+										{/volist}
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<div class="col-xs-8 col-sm-9 col-xs-offset-3 col-sm-offset-2">
+								<button class="btn btn-primary radius" type="submit" style="width: 200px">确 定</button>
+								<button onClick="layer_close();" class="btn btn-default radius" type="button">&nbsp;&nbsp;取 消&nbsp;&nbsp;</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</article>
+	</div>
+{/block}
+
+{block name="footer"}
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/jquery.validate.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/validate-methods.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/messages_zh.js"></script>
+<script type="text/javascript">
+	const $valueTable = $('#value-table')
+	function field_add(){
+		$valueTable.find('tbody').append(`<tr class="text-c">
+			<td><input type="checkbox" class="checkbox"></td>
+			<td><input type="text" name="field_value[]" class="input-text" placeholder="字典值"></td>
+			<td><input type="text" name="field_name[]" class="input-text" placeholder="字典标题"></td>
+			</tr>`)
+	}
+
+	function field_remove(){
+		let isChecked = false;
+		$valueTable.find('input[type=checkbox]').each(function (){
+			if($(this).prop('checked')){
+				$(this).parents('tr').remove();
+				isChecked = true
+			}
+		})
+
+		if(!isChecked){
+			layer.msg('请选择需要删除的行')
+			return false;
+		}
+	}
+
+	$(function(){
+
+		$(".table").HuicheckAll(
+				{
+					checkboxAll: 'thead input[type="checkbox"]',
+					checkbox: 'tbody input[type="checkbox"]'
+				},
+				function(checkedInfo) {
+					console.log(checkedInfo);
+				}
+		)
+
+		/* 表单验证，提交 */
+		$("#my-form").validate({
+			rules:{
+				name:{required:true}
+			},
+			messages:{
+				name:{required: '请输入字典名称'}
+			},
+			onkeyup:false,
+			focusCleanup:true,
+			success:"valid",
+			submitHandler:function(form){
+				layer.load(1);
+				$.post('',$(form).serialize(),function (res){
+					layer.closeAll('loading');
+					if(res.status == 'y'){
+						layer.msg(res.msg,{icon:1},function (){
+							parent.window.location.reload();
+						})
+					}else{
+						layer.msg(res.msg || '操作失败',{icon:2})
+					}
+				})
+			}
+		});
+	});
+</script>
+{/block}

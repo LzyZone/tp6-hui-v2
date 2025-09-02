@@ -1,0 +1,114 @@
+{extend name="public/base" /}
+{block name="body"}
+
+{include file="public/nav" /}
+
+<article class="Hui-admin-content clearfix">
+	<div class="panel">
+		<div class="panel-body">
+			<form method="get" action="">
+				<div class="text-c">
+					<input type="text" name="name" placeholder="名称" style="width:250px" class="input-text" value="{$_GET.name|default=''}">
+					<button class="btn btn-success" type="submit"><i class="Hui-iconfont">&#xe665;</i> 搜索</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<div class="panel mt-20">
+		<div class="panel-body">
+			<div class="clearfix">
+						<span class="f-l">
+							<a class="btn btn-primary" onclick="layer_open('添加文本配置','{$add_url}','600x400')" href="javascript:;"><i class="Hui-iconfont">&#xe600;</i> 添加文本配置</a>
+							<a class="btn btn-primary" onclick="layer_open('添加字典配置','{$add_dict_url}','600x400')" href="javascript:;"><i class="Hui-iconfont">&#xe600;</i> 添加字典配置</a>
+						</span>
+				<span class="f-r">共有数据：<strong>{$total}</strong> 条</span>
+			</div>
+			<div class="mt-20 clearfix">
+				<table class="table table-border table-bordered table-bg table-hover table-sort">
+					<thead>
+					<tr class="text-c">
+						<th width="60">名称</th>
+						<th width="60">值</th>
+						<th width="50">操作</th>
+					</tr>
+					</thead>
+					<tbody>
+					{volist name="list" id="item"}
+					<tr class="text-c va-m">
+						<td>{$item.name}</td>
+						<td>{$item.value|raw}</td>
+						<td class="td-manage">
+							{$item.action|raw}
+						</td>
+					</tr>
+					{/volist}
+					</tbody>
+				</table>
+			</div>
+			<div id="pageNav" class="pageNav"><{$page|raw}></div>
+		</div>
+	</div>
+</article>
+{/block}
+
+{block name="footer"}
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/jquery.validate.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/validate-methods.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/messages_zh.js"></script>
+<script type="text/javascript">
+
+	function resetPasswordCallback(res){
+		if(res.status == 'y'){
+			layer.alert(res.msg + '<br/>新密码：'+res.password,{icon:1,shadeClose: true})
+		}else{
+			layer.msg(res.msg,{icon:2});
+		}
+	}
+
+	let iconFontIndex = null;
+	function openMoreIcon(url){
+		top.window.postWindow = this;
+		iconFontIndex = parent.layer.open({
+			title:'icon',
+			type:2,
+			content:url
+		})
+		parent.layer.full(iconFontIndex)
+	}
+
+	window.addEventListener("message", receiveMessage, false);
+	function receiveMessage(event) {
+		$('#icon-font').val(event.data);
+		parent.layer.close(iconFontIndex);
+	}
+
+	$(function(){
+		/* 表单验证，提交 */
+		$("#my-form").validate({
+			rules:{
+				name:{required:true},
+				m:{required:true},
+				c:{required:true},
+				a:{required:true}
+			},
+			onkeyup:false,
+			focusCleanup:true,
+			success:"valid",
+			submitHandler:function(form){
+				layer.load(1);
+				$.post('',$(form).serialize(),function (res){
+					layer.closeAll('loading');
+					if(res.status == 'y'){
+						layer.msg(res.msg,{icon:1},function (){
+							parent.window.location.reload();
+						})
+					}else{
+						layer.msg(res.msg,{icon:2})
+					}
+				})
+			}
+		});
+	});
+</script>
+{/block}

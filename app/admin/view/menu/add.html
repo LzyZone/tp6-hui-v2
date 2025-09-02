@@ -1,0 +1,161 @@
+{extend name="public/base" /}
+{block name="body"}
+	<div class="wap-container bg-fff">
+		<article class="Hui-admin-content clearfix">
+			<div class="panel">
+				<div class="panel-body p-0">
+					<form action="" method="post" class="form form-horizontal" id="my-form">
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>上级菜单：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<span class="select-box">
+								<select class="select" name="pid">
+									<option value="0">一级菜单</option>
+									{$option_html|raw}
+								</select>
+								</span>
+							</div>
+						</div>
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>菜单名称：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" value="" placeholder="菜单名称" name="name">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>模块名：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="m" value="admin" placeholder="模块名">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>文件名：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="c" value="" placeholder="文件名">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>方法名：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="a" value="" placeholder="方法名">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red"></span>子菜单：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<textarea class="textarea" name="children"></textarea>
+								<div class="c-999 f-12">
+										菜单名称 菜单路径，菜单名称和菜单路径直接使用空格隔开<br/>
+										添加 admin/index/add <br/>
+										编辑 admin/index/edit <br/>
+										删除 admin/index/ajax_del <br/>
+								</div>
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red"></span>备注：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="note" value="" placeholder="备注">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2">图标字体：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" id="icon-font" value="" name="icon" style="width:80%">
+								<a href="javascript:;" onclick="openMoreIcon('/static/lib/Hui-iconfont/1.0.9/demo.html?_t=<?=time();?>')" class="c-blue f-12">更多></a>
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2">排序值：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" value="" placeholder="" name="sort">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red"></span>是否显示：</label>
+							<div class="form-controls col-xs-8 col-sm-9 skin-minimal">
+								<div class="radio-box">
+									<input type="radio" name="is_display" id="display-1" value="1" checked >
+									<label for="display-1">显示</label>
+								</div>
+								<div class="radio-box">
+									<input type="radio" name="is_display" id="display-0" value="0">
+									<label for="display-0">不显示</label>
+								</div>
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<div class="col-xs-8 col-sm-9 col-xs-offset-4 col-sm-offset-2">
+								<button class="btn btn-primary radius" type="submit"><i class="Hui-iconfont">&#xe632;</i> 保 存</button>
+								<button onClick="layer_close();" class="btn btn-default radius" type="button">&nbsp;&nbsp;取消&nbsp;&nbsp;</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</article>
+	</div>
+{/block}
+
+{block name="footer"}
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/jquery.validate.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/validate-methods.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/messages_zh.js"></script>
+<script type="text/javascript">
+
+	let iconFontIndex = null;
+	function openMoreIcon(url){
+		top.window.postWindow = this;
+		iconFontIndex = parent.layer.open({
+			title:'icon',
+			type:2,
+			content:url
+		})
+		parent.layer.full(iconFontIndex)
+	}
+
+	window.addEventListener("message", receiveMessage, false);
+	function receiveMessage(event) {
+		console.log(event,'======')
+		$('#icon-font').val(event.data);
+		parent.layer.close(iconFontIndex);
+	}
+
+	$(function(){
+		/* 表单验证，提交 */
+		$("#my-form").validate({
+			rules:{
+				name:{required:true},
+				m:{required:true},
+				c:{required:true},
+				a:{required:true}
+			},
+			onkeyup:false,
+			focusCleanup:true,
+			success:"valid",
+			submitHandler:function(form){
+				layer.load(1);
+				$.post('',$(form).serialize(),function (res){
+					layer.closeAll('loading');
+					if(res.status == 'y'){
+						layer.msg(res.msg,{icon:1},function (){
+							parent.window.location.reload();
+						})
+					}else{
+						layer.msg(res.msg,{icon:2})
+					}
+				})
+			}
+		});
+	});
+</script>
+{/block}

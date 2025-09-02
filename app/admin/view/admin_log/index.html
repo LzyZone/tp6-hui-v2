@@ -1,0 +1,117 @@
+{extend name="public/base" /}
+{block name="body"}
+
+{include file="public/nav" /}
+
+<article class="Hui-admin-content clearfix">
+	<!--
+	<div class="panel">
+		<div class="panel-body">
+
+			<form method="get" action="">
+				<div class="text-c">
+					<input type="text" name="username" placeholder="" style="width:250px" class="input-text" value="{$_GET.username|default=''}">
+					<button class="btn btn-success" type="submit"><i class="Hui-iconfont">&#xe665;</i> 搜索</button>
+				</div>
+			</form>
+
+		</div>
+	</div>
+	-->
+
+	<div class="panel mt-20">
+		<div class="panel-body">
+			<div class="clearfix">
+				<span class="f-l"></span>
+				<span class="f-r">共有数据：<strong>{$total}</strong> 条</span>
+			</div>
+			<div class="mt-20 clearfix">
+				<table class="table table-border table-bordered table-bg table-hover table-sort">
+					<thead>
+					<tr class="text-c">
+						<th width="10">ID</th>
+						<th width="60">操作路径</th>
+						<th width="50">data</th>
+						<th width="50">操作用户</th>
+						<th width="50">操作时间</th>
+					</tr>
+					</thead>
+					<tbody>
+					{volist name="list" id="item"}
+					<tr class="text-c va-m">
+						<td>{$item.id}</td>
+						<td>{$item.m}/{$item.c}/{$item.a}</td>
+						<td>{$item.data}</td>
+						<td>{$item.user.username|default=''}</td>
+						<td>{$item.add_time}</td>
+					</tr>
+					{/volist}
+					</tbody>
+				</table>
+			</div>
+			<div id="pageNav" class="pageNav"><{$page|raw}></div>
+		</div>
+	</div>
+</article>
+{/block}
+
+{block name="footer"}
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/jquery.validate.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/validate-methods.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/messages_zh.js"></script>
+<script type="text/javascript">
+
+	function resetPasswordCallback(res){
+		if(res.status == 'y'){
+			layer.alert(res.msg + '<br/>新密码：'+res.password,{icon:1,shadeClose: true})
+		}else{
+			layer.msg(res.msg,{icon:2});
+		}
+	}
+
+	let iconFontIndex = null;
+	function openMoreIcon(url){
+		top.window.postWindow = this;
+		iconFontIndex = parent.layer.open({
+			title:'icon',
+			type:2,
+			content:url
+		})
+		parent.layer.full(iconFontIndex)
+	}
+
+	window.addEventListener("message", receiveMessage, false);
+	function receiveMessage(event) {
+		$('#icon-font').val(event.data);
+		parent.layer.close(iconFontIndex);
+	}
+
+	$(function(){
+		/* 表单验证，提交 */
+		$("#my-form").validate({
+			rules:{
+				name:{required:true},
+				m:{required:true},
+				c:{required:true},
+				a:{required:true}
+			},
+			onkeyup:false,
+			focusCleanup:true,
+			success:"valid",
+			submitHandler:function(form){
+				layer.load(1);
+				$.post('',$(form).serialize(),function (res){
+					layer.closeAll('loading');
+					if(res.status == 'y'){
+						layer.msg(res.msg,{icon:1},function (){
+							parent.window.location.reload();
+						})
+					}else{
+						layer.msg(res.msg,{icon:2})
+					}
+				})
+			}
+		});
+	});
+</script>
+{/block}
