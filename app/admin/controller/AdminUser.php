@@ -23,7 +23,7 @@ class AdminUser extends AdminController
      * @var AdminUserRoleLogic
      */
     private $roleLogic;
-    protected $allows = ['change_pwd'];
+    protected $noNeedAuth = ['change_pwd'];
 
     public function initialize(){
         parent::initialize();

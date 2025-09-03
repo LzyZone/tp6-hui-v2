@@ -14,11 +14,11 @@ use think\facade\View;
 class Index extends AdminController
 {
     protected $noNeedLogin = ['login'];
-    protected $noNeedAuth = ['login'];
+    protected $noNeedAuth = ['index','login','welcome','login_out'];
 
     public function index()
     {
-        $menus = (new AdminMenuLogic())->getMyMenus($this->request->session('role_id'));
+        $menus = (new AdminMenuLogic())->getMyMenus(admin('role_id'));
         View::assign('menus',$menus);
         return View::fetch();
     }

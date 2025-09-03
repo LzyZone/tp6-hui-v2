@@ -1,0 +1,72 @@
+{extend name="public/base" /}
+{block name="body"}
+	<div class="wap-container bg-fff">
+		<article class="Hui-admin-content clearfix">
+			<div class="panel">
+				<div class="panel-body p-0">
+					<form action="" method="post" class="form form-horizontal" id="my-form">
+						<input type="hidden" name="id" value="{$option.id}">
+						<input type="hidden" name="type" value="{$option.type}">
+						<div class="row clearfix">
+							<label class="form-label col-xs-2 col-sm-2"><span class="c-red">*</span>字典名：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="name" value="{$option.name}" PLACEHOLDER="请输入字典名称">
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<label class="form-label col-xs-2 col-sm-2"><span class="c-red">*</span>字典值：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<textarea name="value" class="textarea">{$option.value}</textarea>
+							</div>
+						</div>
+
+						<div class="row clearfix">
+							<div class="col-xs-8 col-sm-9 col-xs-offset-3 col-sm-offset-2">
+								<button class="btn btn-primary radius" type="submit" style="width: 200px">确 定</button>
+								<button onClick="layer_close();" class="btn btn-default radius" type="button">&nbsp;&nbsp;取 消&nbsp;&nbsp;</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</article>
+	</div>
+{/block}
+
+{block name="footer"}
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/jquery.validate.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/validate-methods.js"></script>
+<script type="text/javascript" src="/static/lib/jquery.validation/1.14.0/messages_zh.js"></script>
+<script type="text/javascript">
+	$(function(){
+		/* 表单验证，提交 */
+		$("#my-form").validate({
+			rules:{
+				name:{required:true},
+				value:{required:true}
+			},
+			messages:{
+				name:{required: '请输入字典名称'},
+				value:{required: '请输入字典值'}
+			},
+			onkeyup:false,
+			focusCleanup:true,
+			success:"valid",
+			submitHandler:function(form){
+				layer.load(1);
+				$.post('',$(form).serialize(),function (res){
+					layer.closeAll('loading');
+					if(res.status == 'y'){
+						layer.msg(res.msg,{icon:1},function (){
+							parent.window.location.reload();
+						})
+					}else{
+						layer.msg(res.msg || '操作失败',{icon:2})
+					}
+				})
+			}
+		});
+	});
+</script>
+{/block}

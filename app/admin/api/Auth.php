@@ -89,9 +89,9 @@ class Auth
         }
 
         // 查询是否有当前控制器的规则
-        $rule = AdminRolePrivModel::where('c','=',$controller)
+        $rule = AdminRolePrivModel::where('role_id','=',$role_id)
+            ->where('c','=',$controller)
             ->where('a','=',$action)->find();
-
         if (!$rule) {
             $msg = '无权限';
             $code = 2;

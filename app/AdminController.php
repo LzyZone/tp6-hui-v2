@@ -78,6 +78,7 @@ abstract class AdminController
             'welcome_url' => (string)url('index/welcome'),
             'login_out_url' => (string)url('index/login_out'),
             'change_pwd_url' => (string)url('user/change_pwd'),
+            'ueditor_url' => '/Upload/ueditor',
             'v' => time()
         ]);
         View::assign('admin',admin());

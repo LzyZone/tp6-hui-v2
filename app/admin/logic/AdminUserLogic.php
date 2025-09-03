@@ -62,14 +62,14 @@ class AdminUserLogic{
         }
         $user->role_name = $role->role_name;
 
-        $role_priv = false;
-        //获取角色权限
-        if($user->role_id > 1){
-            $rolePrivModel = new AdminRolePrivModel();
-            $role_priv = $rolePrivModel->where('role_id','=',$user->role_id)->field('concat(m,c,a) mca')->select();
-            $role_priv = $role_priv ? array_column($role_priv->toArray(),'mca') : false;
-        }
-        $user->rolePriv = $role_priv;
+//        $role_priv = false;
+//        //获取角色权限
+//        if($user->role_id > 1){
+//            $rolePrivModel = new AdminRolePrivModel();
+//            $role_priv = $rolePrivModel->where('role_id','=',$user->role_id)->field('concat(m,c,a) mca')->select();
+//            $role_priv = $role_priv ? array_column($role_priv->toArray(),'mca') : false;
+//        }
+//        $user->rolePriv = $role_priv;
         //设置授权
         admin_set($user->toArray());
         return $user;
@@ -86,5 +86,11 @@ class AdminUserLogic{
 
     public function getToken($user_id){
         return $this->model->where('id','=',$user_id)->value('token');
+    }
+
+    public function getList($is_valid=true){
+        $where = [];
+        if($is_valid)$where[] = ['is_valid','=',1];
+        return $this->model->where($where)->order('id asc')->column('id,username');
     }
 }

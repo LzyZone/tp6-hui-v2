@@ -31,6 +31,7 @@
 					<tr class="text-c">
 						<th width="10">ID</th>
 						<th width="60">操作路径</th>
+						<th width="50">内容</th>
 						<th width="50">data</th>
 						<th width="50">操作用户</th>
 						<th width="50">操作时间</th>
@@ -41,6 +42,7 @@
 					<tr class="text-c va-m">
 						<td>{$item.id}</td>
 						<td>{$item.m}/{$item.c}/{$item.a}</td>
+						<td>{$item.content}</td>
 						<td>{$item.data}</td>
 						<td>{$item.user.username|default=''}</td>
 						<td>{$item.add_time}</td>

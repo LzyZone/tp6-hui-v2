@@ -7,6 +7,7 @@ use app\admin\model\AdminMenuModel;
 use app\admin\model\AdminRoleModel;
 use app\admin\model\AdminRolePrivModel;
 use app\admin\model\AdminUserModel;
+use app\admin\model\AreaModel;
 use think\console\Command;
 use think\console\Input;
 use think\console\input\Argument;
@@ -33,9 +34,47 @@ class install extends Command
             $this->init();
         }elseif($action == 'menu'){
             $this->menu();
+        }elseif($action == 'area'){
+            $this->area();
         }
         // 指令输出
         $output->writeln('ok');
+    }
+
+    protected function area(){
+        $model = new AreaModel();
+        Db::connect($model->getConnection())->execute('truncate table '.$model->getTable());
+        $data = [
+            1 => '中国',
+            2 => '澳大利亚',
+            3 => '新西兰'
+        ];
+
+        foreach ($data as $k=>$v){
+            $model::create([
+                'pid' => 0,
+                'area_name' => $v
+            ]);
+        }
+
+        $china_cities = '河北省,山西省,辽宁省,吉林省,黑龙江省,江苏省,浙江省,安徽省,福建省,江西省,山东省,河南省,湖北省,湖南省,广东省,海南省,四川省,贵州省,云南省,陕西省,甘肃省,青海省,台湾省,内蒙古自治区,广西壮族自治区,西藏自治区,宁夏回族自治区,新疆维吾尔自治区,北京市,天津市,上海市,重庆市,香港特别行政区,澳门特别行政区';
+        $china_cities = explode(',',$china_cities);
+        foreach ($china_cities as $v){
+            $model::create([
+                'pid' => 1,
+                'area_name' => $v
+            ]);
+        }
+
+        $aus_cities = '悉尼 (Sydney),墨尔本 (Melbourne),布里斯班 (Brisbane),珀斯 (Perth),阿德莱德 (Adelaide),黄金海岸 (Gold Coast),纽卡斯尔 (Newcastle),堪培拉 (Canberra),阳光海岸 (Sunshine Coast),中央海岸 (Central Coast),卧龙岗 (Wollongong),吉朗 (Geelong),霍巴特 (Hobart)';
+        $aus_cities = explode(',',$aus_cities);
+        foreach ($aus_cities as $v){
+            $model::create([
+                'pid' => 2,
+                'area_name' => $v
+            ]);
+        }
+
     }
 
     protected function resetAdmin(){

@@ -29,8 +29,8 @@ class Access
         $code = 0;
         $msg = '';
         if (!Auth::canAccess($controller, $action, $code, $msg)) {
-            if ($request->isAjax() && $request->isJson()) {
-                $response = json(['code' => $code, 'msg' => $msg, 'data' => []]);
+            if ($request->isAjax()) {
+                $response = json(['status' => 'n', 'msg' => $msg, 'data' => []]);
             } else {
                 if ($code === 401) {
                     //$response = admin_error_401_script();

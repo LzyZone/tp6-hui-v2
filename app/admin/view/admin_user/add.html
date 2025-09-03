@@ -6,17 +6,18 @@
 				<div class="panel-body p-0">
 					<form action="" method="post" class="form form-horizontal" id="my-form">
 						<div class="row clearfix">
-							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>用户名：</label>
-							<div class="form-controls col-xs-8 col-sm-9">
-								<input type="text" class="input-text" name="username" value="">
-							</div>
-						</div>
-						<div class="row clearfix">
 							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>登录账号：</label>
 							<div class="form-controls col-xs-8 col-sm-9">
 								<input type="text" class="input-text" name="account" value="">
 							</div>
 						</div>
+						<div class="row clearfix">
+							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>用户名/昵称：</label>
+							<div class="form-controls col-xs-8 col-sm-9">
+								<input type="text" class="input-text" name="username" value="">
+							</div>
+						</div>
+
 						<div class="row clearfix">
 							<label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>所属角色：</label>
 							<div class="form-controls col-xs-8 col-sm-9">
@@ -87,7 +88,7 @@
 					layer.closeAll('loading');
 					if(res.status == 'y'){
 						layer.msg(res.msg,{icon:1},function (){
-							parent.window.location.reload();
+							removeIframe(true);
 						})
 					}else{
 						layer.msg(res.msg || '操作失败',{icon:2})

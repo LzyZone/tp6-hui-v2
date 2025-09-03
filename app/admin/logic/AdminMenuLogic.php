@@ -5,6 +5,7 @@ namespace app\admin\logic;
 
 use app\admin\model\AdminMenuModel;
 use app\admin\model\AdminRolePerModel;
+use app\admin\model\AdminRolePrivModel;
 use think\facade\Db;
 
 class AdminMenuLogic{
@@ -30,8 +31,9 @@ class AdminMenuLogic{
 
     public function getMyMenus($role_id,$exclude=false){
         if($role_id > 1){
+            $priv_tab = (new AdminRolePrivModel())->getTable();
             $menus = $this->model->alias('a')
-                ->join('tp_admin_role_priv b','a.m=b.m and a.c=b.c and a.a=b.a','LEFT')
+                ->join($priv_tab.' b','a.m=b.m and a.c=b.c and a.a=b.a','LEFT')
                 ->field('a.id,a.pid,a.name,a.m,a.c,a.a,a.icon')
                 ->where('a.is_valid','=',1)
                 ->where('a.is_display','=',1)
@@ -48,7 +50,6 @@ class AdminMenuLogic{
                 ->order('a.sort desc,a.id asc')
                 ->select();
         }
-
 
         if($menus && $exclude){
             $menus = $menus->toArray();
